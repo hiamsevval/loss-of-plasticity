@@ -1,5 +1,6 @@
 
 from pathlib import Path
+import hashlib
 
 import torch
 from torchvision.datasets import MNIST
@@ -119,3 +120,16 @@ class PermutedMNIST:
 
     def __len__(self):
         return self.num_tasks
+
+    def _derive_seed(self, task_id, stream):
+        """Derive a reproducible seed for a task and RNG stream."""
+
+        key = f"{self.seed}:{task_id}:{stream}".encode("utf-8")
+
+        digest = hashlib.sha256(key).digest()
+
+        return int.from_bytes(
+            digest[:8],
+            byteorder="little",
+        ) % (2**63)
+    

@@ -100,6 +100,28 @@ def main():
 
     print("[PASS] Complete task iteration")
 
+
+    derived_seeds = set()
+
+    for experiment_seed in (42, 43, 44):
+        dataset.seed = experiment_seed
+
+        for task_id in range(800):
+            for stream in ("permutation", "sample_order"):
+                derived_seed = dataset._derive_seed(
+                    task_id, stream
+                )
+
+                assert derived_seed not in derived_seeds
+
+                derived_seeds.add(derived_seed)
+
+    dataset.seed = 42
+
+    assert len(derived_seeds) == 4800
+
+    print("[PASS] Independent experiment seed derivation")    
+
     print("\nAll tests passed!")
 
     # Visualize the same image under different permutations.
