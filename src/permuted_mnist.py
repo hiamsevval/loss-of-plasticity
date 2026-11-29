@@ -64,11 +64,13 @@ class PermutedMNIST:
 
     #Generating a permutation
     def get_permutation(self, task_id):
-        """Generate a deterministic pixel permutation."""
         self._validate_task_id(task_id)
 
         generator = torch.Generator()
-        generator.manual_seed(self.seed + 2 * task_id)
+
+        generator.manual_seed(
+            self._derive_seed(task_id, "permutation")
+        )
 
         permutation = torch.randperm(
             self.input_size,
@@ -77,12 +79,15 @@ class PermutedMNIST:
 
         return permutation.to(self.device)
 
+
     def get_sample_order(self, task_id):
-        """Generate a deterministic order of training samples."""
         self._validate_task_id(task_id)
 
         generator = torch.Generator()
-        generator.manual_seed(self.seed + 2 * task_id + 1)
+
+        generator.manual_seed(
+            self._derive_seed(task_id, "sample_order")
+        )
 
         indices = torch.randperm(
             self.num_samples,
