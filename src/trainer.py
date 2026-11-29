@@ -18,6 +18,7 @@ def train_online(
     optimizer,
     batch_size=1,
     verbose=True,
+    task_callback=None,
 ):
     """Train continuously and record online task accuracy."""
 
@@ -118,6 +119,14 @@ def train_online(
         }
 
         results.append(result)
+
+        if task_callback is not None:
+            task_callback(
+            task_id,
+            model,
+            optimizer,
+            results,
+    )
 
         if verbose:
             print(

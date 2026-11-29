@@ -95,7 +95,7 @@ def main():
     config["resolved_device"] = str(device)
     config["algorithm"] = "backprop"
     config["optimizer"] = "SGD"
-    config["torch_version"] = torch.__version__
+    config["torch_version"] = str(torch.__version__)
 
     if device.type == "cuda":
         config["gpu_name"] = torch.cuda.get_device_name(device)
@@ -141,6 +141,43 @@ def main():
         lr=args.learning_rate,
     )
 
+
+
+    def save_progress(task_id, model, optimizer, results):
+
+        # Save the accuracy and loss history.
+        pd.DataFrame(results).to_csv(
+            output_dir / "task_results.csv",
+            index=False,
+        )
+
+        # Collect the current training state.
+        checkpoint = {
+            "completed_tasks": task_id + 1,
+            "model_state_dict": model.state_dict(),
+            "optimizer_state_dict": optimizer.state_dict(),
+            "results": results,
+            "config": config,
+            "cpu_rng_state": torch.get_rng_state(),
+            "cuda_rng_state": (
+                torch.cuda.get_rng_state_all()
+                if device.type == "cuda"
+                else None
+            ),
+        }
+
+        # Save to a temporary file first.
+        temporary_path = output_dir / "checkpoint.tmp"
+
+        torch.save(checkpoint, temporary_path)
+
+        # Replace the previous checkpoint.
+        temporary_path.replace(
+            output_dir / "checkpoint.pt"
+        )
+
+
+
     # Run the continual learning experiment.
     print("\nStarting training...\n")
 
@@ -149,6 +186,7 @@ def main():
         dataset=dataset,
         optimizer=optimizer,
         batch_size=args.batch_size,
+        task_callback=save_progress,
     )
 
     # Save task-level results.
