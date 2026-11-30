@@ -19,6 +19,7 @@ def train_online(
     batch_size=1,
     verbose=True,
     task_callback=None,
+    cbp=None,
 ):
     """Train continuously and record online task accuracy."""
 
@@ -37,6 +38,11 @@ def train_online(
     experiment_start = time.perf_counter()
 
     for task_id in range(len(dataset)):
+
+        if cbp is not None:
+            replacements_before = (
+                cbp.total_replacements.copy()
+            )
 
         synchronize_device(device)
         task_start = time.perf_counter()
@@ -67,7 +73,13 @@ def train_online(
             optimizer.zero_grad(set_to_none=True)
 
             # 2. Forward propagation.
-            logits = model(images)
+            if cbp is None:
+                logits = model(images)
+            else:
+                logits, activations = model(
+                    images,
+                    return_activations=True,
+                )
 
             # 3. Measure accuracy before updating weights.
             predictions = logits.detach().argmax(dim=1)
@@ -83,6 +95,10 @@ def train_online(
             # 6. Update network parameters.
             optimizer.step()
 
+            # Additional continual backpropagation update.
+            if cbp is not None:
+                cbp.step(activations)
+            
             # 7. Accumulate statistics.
             current_batch_size = labels.size(0)
 
@@ -117,6 +133,21 @@ def train_online(
             "duration_seconds": task_duration,
             "updates_per_second": updates_per_second,
         }
+
+        if cbp is not None:
+            for layer_index, total in enumerate(
+                cbp.total_replacements
+            ):
+                result[
+                    f"replacements_layer_{layer_index + 1}"
+                ] = (
+                    total
+                    - replacements_before[layer_index]
+                )
+
+            result["total_replacements"] = sum(
+                cbp.total_replacements
+            )
 
         results.append(result)
 
