@@ -1,0 +1,9 @@
+{
+    "total_samples": 60000,
+    "total_updates": 60000,
+    "total_duration_seconds": 50.656607599999916,
+    "average_updates_per_second": 1184.4456793036434,
+    "mean_task_accuracy": 94.52,
+    "start_task": 150,
+    "end_task": 151
+}

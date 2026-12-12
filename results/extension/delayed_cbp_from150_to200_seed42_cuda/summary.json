@@ -1,0 +1,15 @@
+{
+    "total_samples": 3000000,
+    "total_updates": 3000000,
+    "total_duration_seconds": 4677.087495499999,
+    "average_updates_per_second": 641.4248189469221,
+    "mean_task_accuracy": 95.12713333333333,
+    "start_task": 150,
+    "end_task": 200,
+    "total_replacements": 17997,
+    "total_replacements_per_layer": [
+        5999,
+        5999,
+        5999
+    ]
+}

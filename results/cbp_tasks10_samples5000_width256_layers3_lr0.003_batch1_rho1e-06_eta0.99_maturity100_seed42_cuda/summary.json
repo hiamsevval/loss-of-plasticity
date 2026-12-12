@@ -1,0 +1,14 @@
+{
+    "total_samples": 50000,
+    "total_updates": 50000,
+    "total_duration_seconds": 70.62707599998976,
+    "average_updates_per_second": 707.9437919815235,
+    "trainable_parameters": 335114,
+    "total_replacements_per_layer": [
+        12,
+        12,
+        12
+    ],
+    "total_replacements": 36,
+    "mean_task_accuracy": 83.63399999999999
+}

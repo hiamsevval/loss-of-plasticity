@@ -1,0 +1,19 @@
+{
+    "num_tasks": 151,
+    "samples_per_task": 60000,
+    "hidden_size": 2000,
+    "num_hidden_layers": 3,
+    "learning_rate": 0.003,
+    "batch_size": 1,
+    "seed": 42,
+    "device": "cuda",
+    "resolved_device": "cuda",
+    "algorithm": "continued_bp",
+    "optimizer": "SGD",
+    "torch_version": "2.11.0+cu128",
+    "gpu_name": "NVIDIA GeForce RTX 4070 Ti",
+    "source_checkpoint": "results\\bp_tasks150_samples60000_width2000_layers3_lr0.003_batch1_seed42_cuda\\checkpoint.pt",
+    "start_task": 150,
+    "end_task": 151,
+    "additional_tasks": 1
+}

@@ -1,0 +1,18 @@
+{
+    "num_tasks": 150,
+    "samples_per_task": 60000,
+    "hidden_size": 2000,
+    "num_hidden_layers": 3,
+    "learning_rate": 0.003,
+    "batch_size": 1,
+    "seed": 44,
+    "device": "cuda",
+    "replacement_rate": 1e-06,
+    "decay_rate": 0.99,
+    "maturity_threshold": 100,
+    "resolved_device": "cuda",
+    "algorithm": "continual_backprop",
+    "optimizer": "SGD",
+    "torch_version": "2.11.0+cu128",
+    "gpu_name": "NVIDIA GeForce RTX 4070 Ti"
+}

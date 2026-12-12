@@ -1,0 +1,8 @@
+{
+    "total_samples": 5000,
+    "total_updates": 5000,
+    "total_duration_seconds": 4.678900599999906,
+    "average_updates_per_second": 1068.6271044099763,
+    "trainable_parameters": 932362,
+    "mean_task_accuracy": 82.1
+}

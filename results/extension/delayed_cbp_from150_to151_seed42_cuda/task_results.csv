@@ -1,0 +1,2 @@
+task,accuracy,loss,samples,updates,cumulative_samples,cumulative_updates,duration_seconds,updates_per_second,replacements_layer_1,replacements_layer_2,replacements_layer_3,total_replacements
+151,94.51333333333334,0.17285914713541667,60000,60000,9060000,9060000,92.4416212000001,649.058283716036,119,119,119,357
